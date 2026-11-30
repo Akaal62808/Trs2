@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Services | TRS GmbH</title>
+    <link rel="stylesheet" href="assets/style.css">
+  </head>
+  <body>
+    <div class="topline">
+      <span>✦ <strong>Reliable delivery solutions</strong> · Germany</span>
+      <span>Courier opportunities · Business support</span>
+    </div>
+    <div class="language-panel">
+      <span>🌐 Language</span>
+      <div id="google_translate_element"></div>
+    </div>
+    <header class="nav">
+      <a class="brand" href="index.html"><span class="brandmark">➤</span><span>TRS <em>GmbH</em><small>DELIVERY SOLUTIONS</small></span></a>
+      <button class="hamb" aria-label="Open navigation">☰</button>
+      <nav class="links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="apply.html">Become a Courier</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a class="navcta" href="apply.html">Apply now ↗</a>
+    </header>
+    <section class="subhero">
+      <div class="kicker">OUR SERVICES</div>
+      <h1>Delivery <span class="gold">solutions.</span></h1>
+      <p>Flexible delivery options for customers, businesses and courier partners.</p>
+    </section>
+    <section class="section">
+      <div class="cards">
+        <article class="card">
+          <div class="icon">🚀</div>
+          <h3>Express delivery</h3>
+          <p>Options for time-sensitive parcel deliveries.</p>
+        </article>
+        <article class="card">
+          <div class="icon">◷</div>
+          <h3>Scheduled delivery</h3>
+          <p>Delivery arranged for a planned time window.</p>
+        </article>
+        <article class="card">
+          <div class="icon">▣</div>
+          <h3>Local delivery</h3>
+          <p>Local delivery solutions for nearby destinations.</p>
+        </article>
+        <article class="card">
+          <div class="icon">▥</div>
+          <h3>Business logistics</h3>
+          <p>Delivery support for business customers.</p>
+        </article>
+        <article class="card">
+          <div class="icon">⌖</div>
+          <h3>Last-mile delivery</h3>
+          <p>Connecting parcels with their final destination.</p>
+        </article>
+        <article class="card">
+          <div class="icon">♙</div>
+          <h3>Courier opportunities</h3>
+          <p>Learn more about joining a delivery network.</p>
+        </article>
+      </div>
+    </section>
+    <section class="section dark">
+      <div class="inner">
+        <h2 class="title">Interested in working with us?</h2>
+        <p class="intro" style="color:#c1cfdd">Complete the form to get your enquiry started.</p>
+        <a class="btn" href="apply.html">Become a courier ↗</a>
+      </div>
+    </section>
+    <footer class="footer">
+      <div class="footergrid">
+        <div>
+          <a class="brand" href="index.html"><span class="brandmark">➤</span><span>TRS <em>GmbH</em><small>DELIVERY SOLUTIONS</small></span></a>
+          <p>Delivery solutions built around reliability, clear communication and people.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="apply.html">Courier opportunities</a>
+        </div>
+        <div>
+          <h4>Help</h4>
+          <a href="faq.html">Frequently asked questions</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div>
+          <h4>Connect</h4>
+          <a href="contact.html">Contact our team</a>
+          <a href="apply.html">Join our network</a>
+        </div>
+      </div>
+      <div class="end">
+        <span>© 2026 TRS GmbH · Delivery Solutions</span>
+        <span>Reliable · Flexible · Forward</span>
+      </div>
+    </footer>
+    <script>
+      const hb = document.querySelector('.hamb'),
+            ln = document.querySelector('.links');
+      if (hb && ln) hb.onclick = () => ln.classList.toggle('open');
+
+      const obs = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('show');
+          obs.unobserve(e.target);
+        }
+      }), { threshold: .12 });
+      document.querySelectorAll('.reveal').forEach(x => obs.observe(x));
+
+      function mailForm(id) {
+        const f = document.getElementById(id);
+        if (!f) return;
+        f.addEventListener('submit', e => {
+          e.preventDefault();
+          if (!f.reportValidity()) return;
+          let data = new FormData(f),
+              subject = id === 'applyForm' ? 'Courier application — TRS GmbH' : 'Website enquiry — TRS GmbH';
+          let body = '';
+          for (let [k, v] of data.entries()) body += k.replaceAll('_', ' ') + ': ' + v + '\n';
+          let url = 'mailto:p0844700@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+          let s = document.getElementById('formSuccess');
+          s.style.display = 'block';
+          s.innerHTML = '<strong>Form completed!</strong><br>Your email app should open with your information ready to send. Please press Send in your email app. This static website does not store or automatically send your form.';
+          window.location.href = url;
+        });
+      }
+      mailForm('applyForm');
+      mailForm('contactForm');
+    </script>
+    <script>
+      function googleTranslateElementInit() {
+        new google.translate.TranslateElement({
+          pageLanguage: 'en',
+          layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+        }, 'google_translate_element');
+      }
+    </script>
+    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+  </body>
+</html>

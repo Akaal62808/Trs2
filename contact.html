@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Contact | TRS GmbH</title>
+    <link rel="stylesheet" href="assets/style.css">
+  </head>
+  <body>
+    <div class="topline">
+      <span>✦ <strong>Reliable delivery solutions</strong> · Germany</span>
+      <span>Courier opportunities · Business support</span>
+    </div>
+    <div class="language-panel">
+      <span>🌐 Language</span>
+      <div id="google_translate_element"></div>
+    </div>
+    <header class="nav">
+      <a class="brand" href="index.html"><span class="brandmark">➤</span><span>TRS <em>GmbH</em><small>DELIVERY SOLUTIONS</small></span></a>
+      <button class="hamb" aria-label="Open navigation">☰</button>
+      <nav class="links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="apply.html">Become a Courier</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a class="navcta" href="apply.html">Apply now ↗</a>
+    </header>
+    <section class="subhero">
+      <div class="kicker">CONTACT</div>
+      <h1>Let's <span class="gold">connect.</span></h1>
+      <p>Send an enquiry or question to the TRS GmbH team.</p>
+    </section>
+    <section class="section two">
+      <div>
+        <div class="kicker">GET IN TOUCH</div>
+        <h2 class="title">We're here to <span class="gold">help.</span></h2>
+        <p class="intro">Use the form to prepare an email with your message.</p>
+        <ul class="list">
+          <li>Service questions</li>
+          <li>Courier enquiries</li>
+          <li>Business opportunities</li>
+        </ul>
+        <img src="assets/courier.svg" alt="Cartoon courier" style="width:min(100%,300px);display:block;margin:auto;animation:bob 4s infinite">
+      </div>
+      <form class="formbox" id="contactForm">
+        <h3>Contact form</h3>
+        <div class="fields">
+          <label>Name *<input name="Name" required></label>
+          <label>Email *<input name="Email" type="email" required></label>
+          <label class="full">Subject<input name="Subject"></label>
+          <label class="full">Message *<textarea name="Message" rows="5" required></textarea></label>
+        </div>
+        <button class="btn">Prepare message ↗</button>
+        <div class="notice">This form uses your email app and requires you to press Send. It does not save messages on the website.</div>
+        <div class="success" id="formSuccess"></div>
+      </form>
+    </section>
+    <section class="section map-section">
+      <div class="kicker">OUR SERVICE REGION</div>
+      <h2 class="title">Germany</h2>
+      <p class="intro">Explore our service region on the map.</p>
+      <iframe title="Map of Germany" loading="lazy" src="https://maps.google.com/maps?q=Germany&t=&z=5&ie=UTF8&iwloc=&output=embed">
+      </iframe>
+    </section>
+    <footer class="footer">
+      <div class="footergrid">
+        <div>
+          <a class="brand" href="index.html"><span class="brandmark">➤</span><span>TRS <em>GmbH</em><small>DELIVERY SOLUTIONS</small></span></a>
+          <p>Delivery solutions built around reliability, clear communication and people.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="apply.html">Courier opportunities</a>
+        </div>
+        <div>
+          <h4>Help</h4>
+          <a href="faq.html">Frequently asked questions</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div>
+          <h4>Connect</h4>
+          <a href="contact.html">Contact our team</a>
+          <a href="apply.html">Join our network</a>
+        </div>
+      </div>
+      <div class="end">
+        <span>© 2026 TRS GmbH · Delivery Solutions</span>
+        <span>Reliable · Flexible · Forward</span>
+      </div>
+    </footer>
+    <script>
+      const hb = document.querySelector('.hamb'),
+            ln = document.querySelector('.links');
+      if (hb && ln) hb.onclick = () => ln.classList.toggle('open');
+
+      const obs = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('show');
+          obs.unobserve(e.target);
+        }
+      }), { threshold: .12 });
+      document.querySelectorAll('.reveal').forEach(x => obs.observe(x));
+
+      function mailForm(id) {
+        const f = document.getElementById(id);
+        if (!f) return;
+        f.addEventListener('submit', e => {
+          e.preventDefault();
+          if (!f.reportValidity()) return;
+          let data = new FormData(f),
+              subject = id === 'applyForm' ? 'Courier application — TRS GmbH' : 'Website enquiry — TRS GmbH';
+          let body = '';
+          for (let [k, v] of data.entries()) body += k.replaceAll('_', ' ') + ': ' + v + '\n';
+          let url = 'mailto:p0844700@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+          let s = document.getElementById('formSuccess');
+          s.style.display = 'block';
+          s.innerHTML = '<strong>Form completed!</strong><br>Your email app should open with your information ready to send. Please press Send in your email app. This static website does not store or automatically send your form.';
+          window.location.href = url;
+        });
+      }
+      mailForm('applyForm');
+      mailForm('contactForm');
+    </script>
+    <script>
+      function googleTranslateElementInit() {
+        new google.translate.TranslateElement({
+          pageLanguage: 'en',
+          layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+        }, 'google_translate_element');
+      }
+    </script>
+    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+  </body>
+</html>
